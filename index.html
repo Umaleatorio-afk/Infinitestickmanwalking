@@ -1,0 +1,87 @@
+<!DOCTYPE html><html>
+<head>
+<meta charset="UTF-8">
+<title>Stickman Animation</title><style>
+body{
+margin:0;
+overflow:hidden;
+background:#111;
+}
+
+/* CANVAS ocupa tudo */
+canvas{
+display:block;
+}
+</style></head><body><canvas id="c"></canvas>
+
+<script>
+let canvas=document.getElementById("c");
+let ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let t=0;
+
+/* desenhar stickman */
+function drawStickman(x,y){
+
+let speed=0.1;
+let swing=Math.sin(t*speed)*20;
+
+/* cabeça */
+ctx.beginPath();
+ctx.arc(x,y-40,10,0,Math.PI*2);
+ctx.stroke();
+
+/* corpo */
+ctx.beginPath();
+ctx.moveTo(x,y-30);
+ctx.lineTo(x,y);
+ctx.stroke();
+
+/* braços */
+ctx.beginPath();
+ctx.moveTo(x,y-20);
+ctx.lineTo(x+Math.sin(t*0.2)*20,y-10);
+
+ctx.moveTo(x,y-20);
+ctx.lineTo(x-Math.sin(t*0.2)*20,y-10);
+ctx.stroke();
+
+/* pernas */
+ctx.beginPath();
+ctx.moveTo(x,y);
+ctx.lineTo(x+swing,y+30);
+
+ctx.moveTo(x,y);
+ctx.lineTo(x-swing,y+30);
+ctx.stroke();
+}
+
+/* loop */
+function loop(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+/* chão */
+ctx.strokeStyle="white";
+ctx.beginPath();
+ctx.moveTo(0,canvas.height-100);
+ctx.lineTo(canvas.width,canvas.height-100);
+ctx.stroke();
+
+/* stickman andando */
+let x=(t*2)%canvas.width;
+let y=canvas.height-100;
+
+drawStickman(x,y);
+
+t++;
+
+requestAnimationFrame(loop);
+}
+
+loop();
+</script></body>
+</html>
